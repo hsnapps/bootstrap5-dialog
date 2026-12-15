@@ -35,7 +35,7 @@
     "license": "MIT",
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/YOUR_USERNAME/bootstrap5-dialog.git"
+        "url": "git+https://github.com/hsnapps/bootstrap5-dialog.git"
     },
     "peerDependencies": {
         "bootstrap": "^5.3.0"
