@@ -1,5 +1,5 @@
 /* ================================================
- * BootstrapDialog for Bootstrap 5.3 (Vanilla JS)
+ * BootstrapDialog for Bootstrap 5.3 (UMD)
  * Ported from nakupanda/bootstrap3-dialog
  * Licensed under The MIT License.
  * ================================================ */
@@ -18,7 +18,6 @@
 }(typeof self !== 'undefined' ? self : this, function (bootstrap) {
     "use strict";
 
-    // Helper utilities replacing jQuery
     const isPlainObject = (obj) => Object.prototype.toString.call(obj) === '[object Object]';
 
     function deepExtend(target, ...sources) {
@@ -58,7 +57,6 @@
         }
     }
 
-    // Store button metadata without polluting DOM properties
     const buttonDataMap = new WeakMap();
 
     /* ================================================
@@ -198,7 +196,6 @@
                 this.getModal().classList.remove(...types);
                 this.getModal().classList.add(this.getType());
 
-                // Adjust BS5 btn-close contrast for dark vs light headers
                 const closeBtn = this.getModalHeader().querySelector('.btn-close');
                 if (closeBtn) {
                     const lightHeaders = [BootstrapDialog.TYPE_DEFAULT, BootstrapDialog.TYPE_WARNING];
@@ -237,7 +234,6 @@
                     dialogEl.classList.add('modal-xl');
                 }
 
-                // Update button sizes unless explicitly overridden
                 const buttonSizes = ['btn-lg', 'btn-sm'];
                 this.options.buttons.forEach(button => {
                     const $button = this.getButton(button.id);
@@ -446,41 +442,34 @@
             });
             buttonDataMap.set($button, button);
 
-            // Icon
             if (typeof button.icon === 'string' && button.icon.trim() !== '') {
                 $button.appendChild(this.createButtonIcon(button.icon));
             }
 
-            // Label
             if (button.label !== undefined) {
                 appendContent($button, button.label);
             }
 
-            // Title
             if (button.title !== undefined) {
                 $button.setAttribute('title', button.title);
             }
 
-            // CSS Class (BS5 uses btn-secondary instead of btn-default)
             if (typeof button.cssClass === 'string' && button.cssClass.trim() !== '') {
                 $button.classList.add(...button.cssClass.trim().split(/\s+/));
             } else {
                 $button.classList.add('btn-secondary');
             }
 
-            // Data attributes
             if (isPlainObject(button.data)) {
                 for (const [key, value] of Object.entries(button.data)) {
                     $button.setAttribute(`data-${key}`, value);
                 }
             }
 
-            // Hotkey
             if (button.hotkey !== undefined) {
                 this.registeredButtonHotkeys[button.hotkey] = $button;
             }
 
-            // Click handler
             $button.addEventListener('click', (event) => {
                 const btnObj = buttonDataMap.get($button);
                 if (btnObj.autospin) {
@@ -616,17 +605,14 @@
                 }
                 BootstrapDialog.moveFocus();
 
-                // Ensure body scroll lock stays active if another BS5 modal is still open
                 if (document.querySelector('.modal.show')) {
                     document.body.classList.add('modal-open');
                     document.body.style.overflow = 'hidden';
                 }
             });
 
-            // Custom backdrop click (BS5 clicks directly on the .modal container outside .modal-dialog)
             this.handleModalBackdropEvent();
 
-            // Keyboard ESC & Button Hotkeys
             modalEl.addEventListener('keyup', (event) => {
                 const keyCode = event.which || event.keyCode;
                 if (keyCode === 27 && this.isClosable() && this.canCloseByKeyboard()) {
@@ -798,7 +784,6 @@
         [BootstrapDialog.SIZE_LARGE]: 'btn-lg'
     };
 
-    // BS5 drops Glyphicons; uses Bootstrap Icons or CSS spinner fallback
     BootstrapDialog.ICON_SPINNER = 'spinner-border spinner-border-sm';
     BootstrapDialog.BUTTONS_ORDER_CANCEL_OK = 'btns-order-cancel-ok';
     BootstrapDialog.BUTTONS_ORDER_OK_CANCEL = 'btns-order-ok-cancel';
@@ -816,7 +801,7 @@
         closable: true,
         closeByBackdrop: true,
         closeByKeyboard: true,
-        closeIcon: null, // Uses native BS5 .btn-close when null
+        closeIcon: null,
         spinicon: BootstrapDialog.ICON_SPINNER,
         autodestroy: true,
         draggable: false,
