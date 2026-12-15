@@ -1,6 +1,6 @@
 {
     "name": "@hasanabb/bootstrap5-dialog",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "A zero-dependency vanilla JavaScript port of bootstrap3-dialog built natively for Bootstrap 5.3+.",
     "main": "./dist/bootstrap5-dialog.js",
     "module": "./dist/bootstrap5-dialog.esm.js",
